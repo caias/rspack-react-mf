@@ -1,0 +1,35 @@
+{
+  "name": "rspack-mfe-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "yarn@4.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "yarn workspaces foreach -A -p -i -j unlimited run dev",
+    "dev:operator": "yarn workspace @mfe/operator dev",
+    "dev:admin": "yarn workspace @mfe/admin dev",
+    "build": "yarn workspaces foreach -A -p run build",
+    "build:operator": "yarn workspace @mfe/operator build",
+    "build:admin": "yarn workspace @mfe/admin build",
+    "clean": "yarn workspaces foreach -A -p run clean && rm -rf node_modules",
+    "type-check": "yarn workspaces foreach -A -p run type-check",
+    "lint": "yarn workspaces foreach -A -p run lint",
+    "lint:fix": "yarn workspaces foreach -A -p run lint:fix"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.3",
+    "@typescript-eslint/eslint-plugin": "^8.19.1",
+    "@typescript-eslint/parser": "^8.19.1",
+    "eslint": "^9.18.0",
+    "eslint-plugin-react": "^7.37.3",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "react-refresh": "^0.18.0",
+    "typescript": "^5.7.3"
+  }
+}
